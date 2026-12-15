@@ -761,6 +761,12 @@ body::after{opacity:.035}
   .dial .gacha-sphere{width:min(68vw,290px);height:min(68vw,290px)}
 }
 
+
+/* ===== v10 導覽按鈕：未選取也有邊框與半透明底 ===== */
+.ap-nav button{border:1px solid rgba(28,36,32,.22);background:rgba(250,248,243,.7)}
+.ap-nav button.on{border-color:var(--pine)}
+@media(max-width:600px){.ap-nav{gap:2px}.ap-nav button{padding:7px 4px}}
+@media(max-width:1180px){.foot-micro{display:none}}
 </style>
 </head>
 <body>
@@ -778,14 +784,14 @@ body::after{opacity:.035}
         <div class="sc-poster"><p class="eyebrow">NO. 02 — ACE SCOUT // 王牌球探</p><h2><span>LUCKY</span><span>PITCH</span></h2><em class="hand">Scout's Choice</em><button onclick="drawCondition()" id="pitchBtn" class="action-btn">
             投球 (PITCH)
         </button></div>
-<div class="radar"><p class="micro">SCOUT RADAR · XMAS '26</p><div class="dial"><div class="gacha-sphere flex items-center justify-center">
+<div class="radar"><div class="dial"><div class="gacha-sphere flex items-center justify-center">
             <canvas id="gachaCanvas" width="300" height="300"></canvas>
             <div id="rollingOverlay" class="rolling-overlay">
                 <div class="rolling-ball"></div>
             </div>
         </div>
 
-        </div><p class="micro">VELOCITY TRACKING // OFFICIAL CONSOLE</p></div>
+        </div></div>
 
 
         <div id="gachaResult" class="result-overlay" onclick="closeGachaResult()">
@@ -801,7 +807,7 @@ body::after{opacity:.035}
     <section id="theme2" class="page-section"><div class="tc">
 
         <div class="scoreboard-container">
-            <div class="lamps"><span><i></i><i></i><i></i></span><b class="micro">DUGOUT ROULETTE // WINTER SERIES</b><span><i></i><i></i><i></i></span></div>
+            <div class="lamps"><span><i></i><i></i><i></i></span><span><i></i><i></i><i></i></span></div>
             <div class="scoreboard-screen">
                 <div id="slotText" class="slot-text">READY</div><div class="tp" data-team="第一小隊"><span class="micro">TEAM 01</span><b>第一小隊</b><s>01</s><em class="hand">IT'S YOUR TURN!</em></div><div class="tp" data-team="第二小隊"><span class="micro">TEAM 02</span><b>第二小隊</b><s>02</s><em class="hand">IT'S YOUR TURN!</em></div><div class="tp" data-team="第三小隊"><span class="micro">TEAM 03</span><b>第三小隊</b><s>03</s><em class="hand">IT'S YOUR TURN!</em></div>
             </div>
