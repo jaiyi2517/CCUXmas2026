@@ -765,7 +765,8 @@ body::after{opacity:.035}
 /* ===== v10 導覽按鈕：未選取也有邊框與半透明底 ===== */
 .ap-nav button{border:1px solid rgba(28,36,32,.22);background:rgba(250,248,243,.7)}
 .ap-nav button.on{border-color:var(--pine)}
-@media(max-width:600px){.ap-nav{gap:2px}.ap-nav button{padding:7px 4px}}
+@media(max-width:600px){.ap-nav{gap:clamp(5px,2vw,9px)}.ap-nav button{padding:7px 3px;font-size:.68rem}}
+@media(max-width:350px){.ap-nav{gap:4px}.ap-nav button{font-size:.6rem}}
 @media(max-width:1180px){.foot-micro{display:none}}
 </style>
 </head>
