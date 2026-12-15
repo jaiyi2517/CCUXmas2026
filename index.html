@@ -740,12 +740,33 @@ body::after{opacity:.035}
 .pk-foot{position:absolute;left:0;right:0;bottom:calc(10% - 6px);text-align:center;font:500 8.5px var(--sans);letter-spacing:.22em;color:#E3C58F}
 .pack-cap{background:repeating-linear-gradient(90deg,rgba(0,0,0,.14) 0 2px,transparent 2px 7px),linear-gradient(180deg,#2A4D3C,#1F3F30)}
 @media(min-width:768px) and (max-height:860px){.pack-body{gap:7px}.pk-ball{width:46px;height:46px}}
+
+/* ===== v8 手機版微調 ===== */
+@media(max-width:700px){
+  /* 銳評禮物：等級字縮小、不換行 */
+  .trow{grid-template-columns:76px 1fr}
+  .tlabel{padding:8px 2px;border-left-width:5px}
+  .tlabel b{font-size:1.02rem;letter-spacing:.02em;white-space:nowrap}
+  /* 王牌球探：拿掉頁眉小字、主標縮成一行，讓雷達球池一進來就看得到 */
+  #theme1{padding-top:8px}
+  #theme1 .tc{gap:8px}
+  .sc-poster .eyebrow{display:none}
+  .sc-poster h2{font-size:min(10vw,3rem);line-height:1;white-space:nowrap;text-align:center}
+  .sc-poster h2 span{display:inline}
+  .sc-poster h2 span+span{margin-left:.28em}
+  .sc-poster .hand{font-size:1.7rem;margin:2px 0 6px}
+  .sc-poster .action-btn{padding:11px 44px}
+  .radar{gap:6px}
+  .dial{padding:14px}
+  .dial .gacha-sphere{width:min(68vw,290px);height:min(68vw,290px)}
+}
+
 </style>
 </head>
 <body>
 <div class="ap-app">
 <nav class="ap-nav" id="apNav">
-  <button data-tab="0">賽事記分板</button><button data-tab="1">王牌球探</button><button data-tab="2">幸運小隊</button><button data-tab="3">天選之人</button><button data-tab="4">聖誕懲罰</button><button data-tab="5">銳評禮物</button>
+  <button data-tab="0">記分板</button><button data-tab="1">王牌球探</button><button data-tab="2">幸運小隊</button><button data-tab="3">天選之人</button><button data-tab="4">聖誕懲罰</button><button data-tab="5">銳評禮物</button>
 </nav>
 <div class="ap-window">
 <div class="ap-ribbon" id="apRibbon"></div>
@@ -782,7 +803,7 @@ body::after{opacity:.035}
         <div class="scoreboard-container">
             <div class="lamps"><span><i></i><i></i><i></i></span><b class="micro">DUGOUT ROULETTE // WINTER SERIES</b><span><i></i><i></i><i></i></span></div>
             <div class="scoreboard-screen">
-                <div id="slotText" class="slot-text">READY</div><div class="tp" data-team="第一小隊"><span class="micro">TEAM 01</span><b>第一小隊</b><s></s><em class="hand">IT'S YOUR TURN!</em></div><div class="tp" data-team="第二小隊"><span class="micro">TEAM 02</span><b>第二小隊</b><s></s><em class="hand">IT'S YOUR TURN!</em></div><div class="tp" data-team="第三小隊"><span class="micro">TEAM 03</span><b>第三小隊</b><s></s><em class="hand">IT'S YOUR TURN!</em></div>
+                <div id="slotText" class="slot-text">READY</div><div class="tp" data-team="第一小隊"><span class="micro">TEAM 01</span><b>第一小隊</b><s>01</s><em class="hand">IT'S YOUR TURN!</em></div><div class="tp" data-team="第二小隊"><span class="micro">TEAM 02</span><b>第二小隊</b><s>02</s><em class="hand">IT'S YOUR TURN!</em></div><div class="tp" data-team="第三小隊"><span class="micro">TEAM 03</span><b>第三小隊</b><s>03</s><em class="hand">IT'S YOUR TURN!</em></div>
             </div>
         </div>
 
@@ -977,9 +998,9 @@ body::after{opacity:.035}
         
         // 更新球員名單
         const names = [
-        "魏健祐","洪峻恩","蔡念瑾","李承澔", "陳璽恩", "陳柏聿",
-        "許宸銘","羅少揚","向星錏","陳炘彤",, "劉展霆","陳可晴","楊竣淋","洪睿臨","陳柏宇",
-        "莊宏澤","陳睿澤","何旻諺","范永佳", "黃泠銜", "黃睿妤","才馨詠","林羽柔","張愷倪"
+            "洪峻恩", "魏健祐", "蔡念瑾","許宸銘","羅少揚","向星錏","陳炘彤",
+            "黃睿妤", "沈冠佑", "陳璽恩", "陳可晴","楊竣淋","洪睿臨","陳昊謙",
+            "范永佳", "黃泠銜", "嚴詠煜", "李承澔","張景翔","陳李凱","陳柏聿","陳睿澤"
         ];
 
         XB.names = names; // 共用給「銳評禮物」分頁
