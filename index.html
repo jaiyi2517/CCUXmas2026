@@ -675,12 +675,77 @@ body::after{opacity:.035}
 .xm-banner small,.xm-banner.show small{font:700 .95rem var(--serif);letter-spacing:.3em;color:var(--wine)}
 .xm-banner b,.xm-banner.show b{font:900 1.15rem var(--serif);letter-spacing:.1em;color:var(--pine)}
 .xm-banner.show .xm-desc{color:var(--ink)}
+.ap-acts{display:flex;align-items:center;gap:8px}
+.ap-link{display:inline-block;border:1px solid var(--pine);border-radius:99px;background:var(--pine);color:var(--paper);font:700 .76rem var(--serif);letter-spacing:.08em;padding:6px 16px;text-decoration:none;white-space:nowrap;cursor:pointer}
+.ap-link:hover{background:#24503A}
+@media(max-width:600px){.ap-foot{flex-wrap:wrap;justify-content:center;row-gap:2px}.ap-link{padding:6px 12px}.ap-acts{gap:6px}}
+
+/* ===== v6 銳評禮物 ===== */
+@media(max-width:600px){.ap-nav button{font-size:.7rem}}
+#theme5{justify-content:flex-start;padding:0;overflow-y:auto}
+.tier{width:min(100%,1100px);margin:0 auto;padding:clamp(10px,2vh,22px) clamp(12px,3vw,32px) 24px;display:flex;flex-direction:column;gap:14px}
+.tier-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.tier-head>div{display:flex;align-items:flex-end;flex-wrap:wrap}
+.tier-head h1{margin:0;font:400 clamp(1.9rem,4.6vw,3.6rem)/1 var(--num);color:var(--wine)}
+.tier-head .hand{font-size:clamp(1.8rem,3.2vw,2.4rem);line-height:.8;color:var(--mute);margin:0 0 0 12px}
+.tier-head button,.ap-confirm .tier-btn{border:var(--line);border-radius:99px;background:transparent;font:500 .76rem var(--sans);color:var(--ink);padding:6px 16px;cursor:pointer;white-space:nowrap}
+.tier-head button:hover{background:var(--warm)}
+.ttable{background:var(--card);border:1px solid rgba(28,36,32,.18);border-radius:8px;overflow:hidden;box-shadow:var(--soft)}
+.trow{display:grid;grid-template-columns:160px 1fr;border-top:1px solid rgba(28,36,32,.18);cursor:pointer;transition:background .15s}
+.trow:first-child{border-top:0}
+.tlabel{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:10px 8px;border-left:6px solid var(--c);border-right:1px solid rgba(28,36,32,.18);background:color-mix(in srgb,var(--c) 9%,#FAF8F3)}
+.trow[data-tier=s] .tlabel{background:rgba(200,155,84,.18)}
+.tlabel b{font:900 clamp(1.5rem,3vw,2.1rem)/1.1 var(--serif);letter-spacing:.08em;color:var(--tc,var(--c))}
+.tlabel i{font:400 1.2rem/1 var(--hand);font-style:normal;color:var(--mute);transform:rotate(-3deg)}
+.tzone{display:flex;flex-wrap:wrap;align-content:flex-start;gap:8px;padding:10px;min-height:76px}
+.trow.over,.pool.over{background:rgba(200,155,84,.16)}
+.pool{background:var(--tray);border:var(--line);border-radius:8px;box-shadow:inset 0 2px 6px rgba(28,36,32,.07);padding:12px 12px 14px;cursor:pointer;transition:background .15s}
+.pool-top{display:flex;justify-content:space-between;gap:8px;margin-bottom:10px}
+.pool-top .micro{margin:0}
+.pool-zone{display:flex;flex-wrap:wrap;gap:9px;min-height:48px}
+.nm{display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 11px;background:var(--card);border:1px solid var(--ink);border-radius:6px;box-shadow:0 1px 2px rgba(28,36,32,.12),0 3px 6px -3px rgba(28,36,32,.25);font:700 1rem var(--serif);letter-spacing:.08em;color:var(--ink);white-space:nowrap;cursor:grab;touch-action:manipulation;transition:transform .2s cubic-bezier(.22,1,.36,1),box-shadow .2s ease}
+.nm .dot{width:9px;height:9px;border-radius:50%;background:var(--d);flex:none}
+.nm:hover{transform:translateY(-3px) rotate(2deg);box-shadow:0 2px 3px rgba(28,36,32,.14),0 12px 16px -8px rgba(28,36,32,.4)}
+.nm.dragging{opacity:.35}
+.nm.sel{outline:2px solid var(--pine);outline-offset:2px;box-shadow:0 0 0 5px rgba(200,155,84,.45),0 10px 16px -8px rgba(28,36,32,.4);transform:translateY(-3px) rotate(2deg)}
+.trow[data-tier=s] .nm{border:1.5px solid var(--gold);box-shadow:0 0 0 2px rgba(200,155,84,.35),0 3px 6px -3px rgba(28,36,32,.25)}
+.trow[data-tier=s] .nm:hover{box-shadow:0 0 0 2px rgba(200,155,84,.35),0 12px 16px -8px rgba(28,36,32,.4)}
+.trow[data-tier=s] .nm.sel{box-shadow:0 0 0 2px rgba(200,155,84,.35),0 0 0 6px rgba(27,59,43,.18)}
+.ap-confirm .tier-btn{margin-left:8px;font-size:.85rem}
+@media(max-width:600px){.trow{grid-template-columns:84px 1fr}.tlabel{padding:8px 4px}.tlabel i{font-size:.95rem}.nm{padding:6px 10px 6px 9px;font-size:.9rem;letter-spacing:.04em}.tier-head .hand{margin-left:8px}}
+
+/* ===== v7 卡包重設計：霧面印刷質感、無反光 ===== */
+/* 箔面反光：暖金白窄光帶定時掃過 + 靜態弧面光澤（screen 疊加暖色，不會發灰） */
+.pack-body::before,.pack-cap::before{content:'';display:block;position:absolute;inset:0;z-index:3;pointer-events:none;mix-blend-mode:screen;
+  background:
+    linear-gradient(112deg,transparent 43.5%,rgba(255,226,165,.34) 47.5%,rgba(255,250,232,.9) 50%,rgba(255,226,165,.34) 52.5%,transparent 56%,transparent 57%,rgba(255,236,190,.3) 58%,transparent 59.2%),
+    linear-gradient(90deg,rgba(255,236,200,.2),transparent 10%),
+    linear-gradient(180deg,rgba(255,236,200,.18),transparent 22%);
+  background-size:260% 100%,100% 100%,100% 100%;background-position:0% 0,0 0,0 0;background-repeat:no-repeat;
+  animation:pkGlint 3.8s ease-in-out infinite}
+.pack-body{box-shadow:inset -16px 0 20px -14px rgba(0,0,0,.32),inset 0 -22px 26px -22px rgba(0,0,0,.28)}
+.pack-cap{box-shadow:inset 0 -14px 16px -12px rgba(0,0,0,.3)}
+@keyframes pkGlint{0%{background-position:0% 0,0 0,0 0}55%,100%{background-position:100% 0,0 0,0 0}}
+.pack-body{
+  background:
+    linear-gradient(transparent 80%,#C89B54 80% calc(80% + 1.5px),#1F3F30 calc(80% + 1.5px)),
+    repeating-linear-gradient(90deg,transparent 0 9px,rgba(245,241,232,.05) 9px 10px),
+    linear-gradient(180deg,#843029,#76282A 60%,#6C2622);
+  gap:9px;padding-bottom:20%;color:#F5F1E8}
+.pack-body::after{content:'';position:absolute;left:10px;right:10px;top:27px;bottom:calc(20% + 10px);border:1px solid rgba(200,155,84,.6);border-radius:3px;pointer-events:none}
+.pk-eyebrow{font:500 9px var(--sans);letter-spacing:.28em;color:#E3C58F}
+.pk-ball{width:54px;height:54px;flex:none}
+.pack-body h3{margin:0;padding:6px 14px;border-block:1px solid rgba(200,155,84,.7);font:400 1.55rem/1 var(--num);color:#F5F1E8;letter-spacing:.02em;text-shadow:none}
+.pack-body p{margin:2px 0 0;font:500 .62rem var(--sans);letter-spacing:.2em;color:#F5F1E8;border:1px solid rgba(245,241,232,.55);border-radius:99px;padding:5px 14px}
+.pk-foot{position:absolute;left:0;right:0;bottom:calc(10% - 6px);text-align:center;font:500 8.5px var(--sans);letter-spacing:.22em;color:#E3C58F}
+.pack-cap{background:repeating-linear-gradient(90deg,rgba(0,0,0,.14) 0 2px,transparent 2px 7px),linear-gradient(180deg,#2A4D3C,#1F3F30)}
+@media(min-width:768px) and (max-height:860px){.pack-body{gap:7px}.pk-ball{width:46px;height:46px}}
 </style>
 </head>
 <body>
 <div class="ap-app">
 <nav class="ap-nav" id="apNav">
-  <button data-tab="0">賽事記分板</button><button data-tab="1">王牌球探</button><button data-tab="2">幸運小隊</button><button data-tab="3">天選之人</button><button data-tab="4">聖誕懲罰</button>
+  <button data-tab="0">賽事記分板</button><button data-tab="1">王牌球探</button><button data-tab="2">幸運小隊</button><button data-tab="3">天選之人</button><button data-tab="4">聖誕懲罰</button><button data-tab="5">銳評禮物</button>
 </nav>
 <div class="ap-window">
 <div class="ap-ribbon" id="apRibbon"></div>
@@ -750,9 +815,11 @@ body::after{opacity:.035}
 
             <!-- 袋身 (Bottom) -->
             <div class="pack-body">
-                
-                <h3 class="text-xl md:text-xl font-black italic tracking-wider">CCU BASEBALL</h3>
-                <p class="mt-4 text-[0.6rem] md:text-xs font-bold border border-gray-600 px-2 py-1 rounded">TAP TO OPEN</p>
+                <span class="pk-eyebrow">WINTER SERIES '26</span>
+                <svg class="pk-ball" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#F5F1E8" stroke="#C89B54" stroke-width="2"/><g fill="none" stroke="#8C2D27" stroke-linecap="round"><path d="M18 9Q34 32 18 55M46 9Q30 32 46 55" stroke-width="1.5"/><path d="M18 9Q34 32 18 55M46 9Q30 32 46 55" stroke-width="7" stroke-dasharray="1.5 4.5"/></g></svg>
+                <h3>CCU BASEBALL</h3>
+                <p>TAP TO OPEN</p>
+                <span class="pk-foot">COLLECTOR'S EDITION ★ NO. 26</span>
             </div>
 
             <!-- 封口 (Top) -->
@@ -811,8 +878,25 @@ body::after{opacity:.035}
 </div></section>
 
 
+
+    <!-- 頁面 6: 銳評禮物 -->
+    <section id="theme5" class="page-section"><div class="tier">
+      <div class="tier-head">
+        <div><h1>Gift Tier List</h1><em class="hand">Draft &amp; Roast</em></div>
+        <button id="tierReset">全部歸位</button>
+      </div>
+      <div class="ttable" id="tierTable"></div>
+      <div class="pool" id="tierPool">
+        <div class="pool-top"><p class="micro">ROSTER POOL // 拖曳或點選名牌進行評級</p><p class="micro" id="poolCount"></p></div>
+        <div class="pool-zone" id="poolZone"></div>
+      </div>
+    </div></section>
 </main>
-<footer class="ap-foot"><span class="ap-sign">CCU BASEBALL · XMAS 2026</span><span class="micro foot-micro">CCU BASEBALL // WINTER SERIES '26 — OFFICIAL CONSOLE</span><button id="apReset">重置全部資料</button></footer>
+<footer class="ap-foot"><span class="ap-sign">CCU BASEBALL · XMAS 2026</span><span class="micro foot-micro">CCU BASEBALL // WINTER SERIES '26 — OFFICIAL CONSOLE</span><span class="ap-acts"><a class="ap-link" href="https://jaiyi2517.github.io/XmasGift/" target="_blank" rel="noopener noreferrer">交換禮物＆幹話牆</a><button id="apReset">重置全部資料</button></span></footer>
+</div></div>
+<div class="ap-confirm" id="tierConfirm" hidden><div>
+  <h3>全部歸位？</h3><p>所有已評級的球員名牌都會退回待評區。</p>
+  <button class="tier-btn" id="tierNo">取消</button><button class="tier-btn ap-red" id="tierYes">確定歸位</button>
 </div></div>
 <div class="ap-confirm" id="apConfirm" hidden><div>
   <h3>重置全部資料？</h3><p>三小隊的分數、隊名和所有抽出紀錄都會清除，無法復原。</p>
@@ -861,7 +945,7 @@ body::after{opacity:.035}
       try { Object.keys(localStorage).filter(k => k.startsWith(P)).forEach(k => localStorage.removeItem(k)); } catch (e) {}
       location.reload();
     };
-    show([0, 1, 2, 3, 4].includes(get('tab', 0)) ? get('tab', 0) : 0);
+    show([0, 1, 2, 3, 4, 5].includes(get('tab', 0)) ? get('tab', 0) : 0);
   });
   return { get, set, pick, shade, ballImage, ribbon, onTab: f => listeners.push(f) };
 })();
@@ -893,11 +977,12 @@ body::after{opacity:.035}
         
         // 更新球員名單
         const names = [
-            "洪峻恩", "魏健祐", "蔡念瑾","許宸銘","羅少揚","向星錏","陳炘彤",
-            "黃睿妤", "沈冠佑", "陳璽恩", "陳可晴","楊竣淋","洪睿臨","陳昊謙",
-            "范永佳", "黃泠銜", "嚴詠煜", "李承澔","張景翔","陳李凱","陳柏聿","陳睿澤"
+        "魏健祐","洪峻恩","蔡念瑾","李承澔", "陳璽恩", "陳柏聿",
+        "許宸銘","羅少揚","向星錏","陳炘彤",, "劉展霆","陳可晴","楊竣淋","洪睿臨","陳柏宇",
+        "莊宏澤","陳睿澤","何旻諺","范永佳", "黃泠銜", "黃睿妤","才馨詠","林羽柔","張愷倪"
         ];
 
+        XB.names = names; // 共用給「銳評禮物」分頁
         function getRandom(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
 
         // --- Theme 1: Baseball Gacha (Canvas) ---
@@ -2065,6 +2150,92 @@ if (last) document.getElementById('slotText').innerText = last;
 
 
 ReactDOM.createRoot(document.getElementById('sb-root')).render(<App />);
+})();
+</script>
+<script>
+(function () {
+  const TIERS = [
+    { id: 's', name: '夯', sub: 'HALL OF FAME', c: '#C89B54', tc: '#7A5A22' },
+    { id: 'a', name: '頂級', sub: 'ALL-STAR', c: '#8C2D27' },
+    { id: 'b', name: '人上人', sub: 'STARTER', c: '#1B3B2B' },
+    { id: 'c', name: 'NPC', sub: 'BENCH', c: '#233952' },
+    { id: 'd', name: '拉完了', sub: 'STRIKEOUT', c: '#5C615E' }
+  ];
+  const DOTS = ['#8C2D27', '#233952', '#1B3B2B', '#C89B54'];
+  const $ = id => document.getElementById(id);
+  const names = XB.names || [];                       // 與「天選之人」共用同一份名單
+  let saved = XB.get('tiers', {});
+  const tiers = {};
+  if (saved && typeof saved === 'object') names.forEach(n => { if (TIERS.some(t => t.id === saved[n])) tiers[n] = saved[n]; });
+  let selected = null, dragName = null;
+
+  const table = $('tierTable'), pool = $('tierPool'), poolZone = $('poolZone');
+  const zones = {}, rows = {};
+  TIERS.forEach(t => {
+    const row = document.createElement('div');
+    row.className = 'trow'; row.dataset.tier = t.id; row.style.setProperty('--c', t.c);
+    if (t.tc) row.style.setProperty('--tc', t.tc);
+    const label = document.createElement('div'); label.className = 'tlabel';
+    label.innerHTML = '<b></b>';
+    label.firstChild.textContent = t.name;
+    const zone = document.createElement('div'); zone.className = 'tzone';
+    row.append(label, zone); table.append(row);
+    zones[t.id] = zone; rows[t.id] = row;
+    wire(row, t.id);
+  });
+  wire(pool, null);
+
+  function move(name, tier) {
+    if (!name) return;
+    if (tier) tiers[name] = tier; else delete tiers[name];
+    XB.set('tiers', tiers);
+    selected = null;
+    render();
+  }
+  function wire(el, tier) {
+    el.addEventListener('dragover', e => { e.preventDefault(); e.dataTransfer.dropEffect = 'move'; el.classList.add('over'); });
+    el.addEventListener('dragleave', e => { if (!el.contains(e.relatedTarget)) el.classList.remove('over'); });
+    el.addEventListener('drop', e => {
+      e.preventDefault(); el.classList.remove('over');
+      move(dragName || e.dataTransfer.getData('text/plain'), tier);
+      dragName = null;
+    });
+    el.addEventListener('click', () => { if (selected) move(selected, tier); });
+  }
+  function chip(name, i) {
+    const el = document.createElement('div');
+    el.className = 'nm' + (selected === name ? ' sel' : '');
+    el.draggable = true; el.tabIndex = 0; el.setAttribute('role', 'button');
+    el.style.setProperty('--d', DOTS[i % DOTS.length]);
+    const dot = document.createElement('span'); dot.className = 'dot';
+    el.append(dot, document.createTextNode(name));
+    el.addEventListener('dragstart', e => {
+      dragName = name; selected = null;
+      e.dataTransfer.setData('text/plain', name); e.dataTransfer.effectAllowed = 'move';
+      setTimeout(() => el.classList.add('dragging'), 0);
+    });
+    el.addEventListener('dragend', () => {
+      dragName = null; el.classList.remove('dragging');
+      document.querySelectorAll('#theme5 .over').forEach(x => x.classList.remove('over'));
+    });
+    const toggle = e => { e.stopPropagation(); selected = selected === name ? null : name; render(); };
+    el.addEventListener('click', toggle);
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(e); } });
+    return el;
+  }
+  function render() {
+    Object.values(zones).forEach(z => z.replaceChildren());
+    poolZone.replaceChildren();
+    names.forEach((n, i) => (tiers[n] ? zones[tiers[n]] : poolZone).append(chip(n, i)));
+    $('poolCount').textContent = '已評 ' + Object.keys(tiers).length + ' / ' + names.length;
+  }
+  $('tierReset').onclick = () => { $('tierConfirm').hidden = false; $('tierNo').focus(); };
+  $('tierNo').onclick = () => { $('tierConfirm').hidden = true; };
+  $('tierYes').onclick = () => {
+    Object.keys(tiers).forEach(k => delete tiers[k]);
+    XB.set('tiers', tiers); selected = null; render(); $('tierConfirm').hidden = true;
+  };
+  render();
 })();
 </script>
 </body>
