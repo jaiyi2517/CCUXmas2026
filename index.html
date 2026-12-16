@@ -920,7 +920,7 @@ body::after{opacity:.035}
       </div>
     </div></section>
 </main>
-<footer class="ap-foot"><span class="ap-sign">CCU BASEBALL · XMAS 2026</span><span class="micro foot-micro">CCU BASEBALL // WINTER SERIES '26 — OFFICIAL CONSOLE</span><span class="ap-acts"><a class="ap-link" href="https://jaiyi2517.github.io/XmasGift/" target="_blank" rel="noopener noreferrer">交換禮物＆幹話牆</a><button id="apReset">重置全部資料</button></span></footer>
+<footer class="ap-foot"><span class="ap-sign">CCU BASEBALL · XMAS 2026</span><span class="micro foot-micro">CCU BASEBALL // WINTER SERIES '26 — OFFICIAL CONSOLE</span><span class="ap-acts"><a class="ap-link" href="https://jaiyi2517.github.io/XmasGift/" target="_blank" rel="noopener noreferrer">交換禮物＆幹話牆</a><button id="apFs" type="button">全螢幕</button><button id="apReset">重置全部資料</button></span></footer>
 </div></div>
 <div class="ap-confirm" id="tierConfirm" hidden><div>
   <h3>全部歸位？</h3><p>所有已評級的球員名牌都會退回待評區。</p>
@@ -967,6 +967,19 @@ body::after{opacity:.035}
   const ballImage = () => { const i = count++ % 12; return balls[i === 3 ? 1 : i === 7 ? 2 : i === 10 ? 3 : 0]; };
   addEventListener('DOMContentLoaded', () => {
     $('apNav').addEventListener('click', e => { if (e.target.dataset.tab) show(+e.target.dataset.tab); });
+    // 全螢幕：不支援的瀏覽器（例如 iPhone Safari）直接隱藏按鈕
+    const fsBtn = $('apFs'), root = document.documentElement;
+    const enter = root.requestFullscreen || root.webkitRequestFullscreen;
+    const inFs = () => document.fullscreenElement || document.webkitFullscreenElement;
+    if (!enter) { fsBtn.style.display = 'none'; }
+    else {
+      fsBtn.onclick = () => {
+        if (inFs()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+        else { const r = enter.call(root); if (r && r.catch) r.catch(() => {}); }
+      };
+      const sync = () => { fsBtn.textContent = inFs() ? '退出全螢幕' : '全螢幕'; };
+      ['fullscreenchange', 'webkitfullscreenchange'].forEach(ev => document.addEventListener(ev, sync));
+    }
     $('apReset').onclick = () => { $('apConfirm').hidden = false; $('apCancel').focus(); };
     $('apCancel').onclick = () => { $('apConfirm').hidden = true; };
     $('apYes').onclick = () => {
