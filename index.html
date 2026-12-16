@@ -768,13 +768,26 @@ body::after{opacity:.035}
 @media(max-width:600px){.ap-nav{gap:clamp(5px,2vw,9px)}.ap-nav button{padding:7px 3px;font-size:.68rem}}
 @media(max-width:350px){.ap-nav{gap:4px}.ap-nav button{font-size:.6rem}}
 @media(max-width:1180px){.foot-micro{display:none}}
+
+/* ===== v6 導覽列：單一軌道 + 滑動指示器 ===== */
+.ap-navbar{padding:calc(14px + env(safe-area-inset-top)) 10px 14px;border-bottom:var(--line);display:flex;justify-content:center}
+.ap-navbar .ap-nav{position:relative;display:inline-flex;gap:0;padding:4px;border:var(--line);border-bottom:var(--line);border-radius:99px;background:var(--card);box-shadow:0 1px 2px rgba(28,36,32,.04),0 10px 24px -14px rgba(28,36,32,.28);counter-reset:nav;max-width:100%}
+.ap-navbar .ap-nav button{position:relative;z-index:1;display:flex;align-items:baseline;gap:8px;border:0;background:none;border-radius:99px;padding:10px clamp(10px,1.9vw,26px);font:700 clamp(.78rem,1.25vw,1rem) var(--serif);letter-spacing:.1em;color:rgba(28,36,32,.72);transition:color .3s}
+.ap-navbar .ap-nav button::before{counter-increment:nav;content:counter(nav,decimal-leading-zero);font:400 .62rem var(--num);letter-spacing:.14em;color:rgba(28,36,32,.38);transition:color .3s}
+.ap-navbar .ap-nav button:hover{background:none;color:var(--ink)}
+.ap-navbar .ap-nav button.on{background:none;color:var(--paper)}
+.ap-navbar .ap-nav button.on::before{color:var(--gold)}
+.ap-ind{position:absolute;z-index:0;top:4px;bottom:4px;left:0;width:0;border-radius:99px;background:var(--pine);box-shadow:inset 0 0 0 1px rgba(200,155,84,.6),0 8px 16px -8px rgba(27,59,43,.6);pointer-events:none}
+.ap-ind.go{transition:transform .38s cubic-bezier(.2,.8,.2,1),width .38s cubic-bezier(.2,.8,.2,1)}
+@media(max-width:600px){.ap-navbar{padding:calc(10px + env(safe-area-inset-top)) 6px 10px}.ap-navbar .ap-nav{padding:3px}.ap-ind{top:3px;bottom:3px}.ap-navbar .ap-nav button{padding:8px clamp(5px,1.8vw,9px);font-size:.68rem;letter-spacing:.04em}.ap-navbar .ap-nav button::before{display:none}}
+@media(max-width:350px){.ap-navbar .ap-nav button{font-size:.6rem;padding:8px 4px}}
 </style>
 </head>
 <body>
 <div class="ap-app">
-<nav class="ap-nav" id="apNav">
+<div class="ap-navbar"><nav class="ap-nav" id="apNav">
   <button data-tab="0">記分板</button><button data-tab="1">王牌球探</button><button data-tab="2">幸運小隊</button><button data-tab="3">天選之人</button><button data-tab="4">聖誕懲罰</button><button data-tab="5">銳評禮物</button>
-</nav>
+</nav></div>
 <div class="ap-window">
 <div class="ap-ribbon" id="apRibbon"></div>
 <main class="ap-stage">
@@ -957,7 +970,19 @@ body::after{opacity:.035}
     $('apRibbon').hidden = id === 0;
     set('tab', id);
     listeners.forEach(f => f(id));
+    placeInd();
   }
+  function placeInd() {
+    const nav = $('apNav'), on = nav.querySelector('.on');
+    let ind = nav.querySelector('.ap-ind');
+    if (!ind) { ind = document.createElement('i'); ind.className = 'ap-ind'; nav.prepend(ind); }
+    if (!on) return;
+    ind.style.width = on.offsetWidth + 'px';
+    ind.style.transform = 'translateX(' + on.offsetLeft + 'px)';
+    requestAnimationFrame(() => ind.classList.add('go'));
+  }
+  addEventListener('resize', placeInd);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { const i = $('apNav').querySelector('.ap-ind'); if (i) i.classList.remove('go'); placeInd(); });
   // 滾球外觀：多數奶油白，混入酒紅、松綠、霧金
   const svg = body => Object.assign(new Image(), { src: 'data:image/svg+xml,' + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100'>" + body + '</svg>') });
   const balls = [['#FAF8F3', '#8C2D27'], ['#8C2D27', '#FAF8F3'], ['#1B3B2B', '#FAF8F3'], ['#C89B54', '#FAF8F3']].map(([f, s]) => svg(
@@ -1019,8 +1044,8 @@ body::after{opacity:.035}
         // 更新球員名單
         const names = [
         "魏健祐","洪峻恩","蔡念瑾","李承澔", "陳璽恩", "陳柏聿",
-        "許宸銘","羅少揚","向星錏","陳炘彤", "劉展霆","楊竣淋","洪睿臨","陳柏宇","莊宏澤","陳睿澤","何旻諺",
-        "陳可晴", "黃泠銜", "范永佳","黃睿妤","才馨詠","林羽柔","張愷倪"
+        "許宸銘","羅少揚","向星錏","陳炘彤", "劉展霆","楊竣淋","洪睿臨","陳柏宇",
+        "莊宏澤","陳睿澤","何旻諺","陳可晴","范永佳", "黃泠銜", "黃睿妤","才馨詠","林羽柔","張愷倪"
         ];
 
         XB.names = names; // 共用給「銳評禮物」分頁
